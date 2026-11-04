@@ -21,7 +21,7 @@ export default function Home() {
     if (!email) return;
     const subject = `Checklist Request from ${email}`;
     const body = `Please send the Credentialing Checklist for 2026 to: ${email}`;
-    window.location.href = `mailto:williamjohnson@gracefinnovation.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:billing@gracefinovationmedicalbilling.com?subject=${subject}&body=${body}`;
   };
 
   const services = [
@@ -69,7 +69,7 @@ export default function Home() {
             </h1>
 
             <p className="text-lg text-slate-300 mb-8 max-w-xl leading-relaxed">
-              Grace Finnovation is a leading offshore medical billing company providing expert Revenue Cycle Management (RCM) solutions for US healthcare providers. We reduce denials, accelerate cash flow, and ensure HIPAA compliance.
+              Grace Finovation is a leading offshore medical billing company providing expert Revenue Cycle Management (RCM) solutions for US healthcare providers. We reduce denials, accelerate cash flow, and ensure HIPAA compliance.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -229,7 +229,7 @@ export default function Home() {
 
               <p className="text-lg text-slate-300 mb-8 leading-relaxed">
                 Maximize Your Practice Revenue. Minimize Administrative Burnout.<br /><br />
-                In the world of Behavioral Health, a single billing error or a missed authorization can result in weeks of lost revenue. At Grace Finnovation, we understand that mental health and substance abuse billing aren't just "extra" specialties—they are complex fields that require dedicated expertise.
+                In the world of Behavioral Health, a single billing error or a missed authorization can result in weeks of lost revenue. At Grace Finovation, we understand that mental health and substance abuse billing aren't just "extra" specialties—they are complex fields that require dedicated expertise.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
@@ -431,7 +431,7 @@ export default function Home() {
         <div className="container mx-auto px-4 relative z-10 text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Transform Your Practice?</h2>
           <p className="text-xl text-white/80 max-w-2xl mx-auto mb-10">
-            Join hundreds of US providers who trust Grace Finnovation with their revenue cycle. Zero hidden fees. 100% transparency.
+            Join hundreds of US providers who trust Grace Finovation with their revenue cycle. Zero hidden fees. 100% transparency.
           </p>
           <Link href="/contact" className="inline-block px-10 py-5 bg-white text-blue-600 font-bold rounded-xl text-lg hover:bg-slate-50 transition shadow-2xl hover:scale-105 transform duration-300">
             Get Your Free Audit

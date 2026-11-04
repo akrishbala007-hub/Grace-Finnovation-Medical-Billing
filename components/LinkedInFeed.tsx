@@ -57,7 +57,7 @@ export default function LinkedInFeed() {
                                     <Linkedin size={40} className="text-white opacity-20" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-bold text-slate-900">Grace Finnovation</h3>
+                                    <h3 className="text-xl font-bold text-slate-900">Grace Finovation</h3>
                                     <p className="text-blue-600 text-xs font-medium uppercase tracking-wider">LinkedIn Updates</p>
                                 </div>
                             </div>
@@ -77,7 +77,7 @@ export default function LinkedInFeed() {
                                     <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
                                         <Linkedin size={16} className="text-blue-600" />
                                     </div>
-                                    <span>Founder @ Grace Finnovation</span>
+                                    <span>Founder @ Grace Finovation</span>
                                 </div>
                             </div>
 

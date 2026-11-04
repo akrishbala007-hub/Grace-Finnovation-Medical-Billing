@@ -20,7 +20,7 @@ export default function About() {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-4xl md:text-6xl font-bold mb-6"
                     >
-                        About <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Grace Finnovation</span>
+                        About <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Grace Finovation</span>
                     </motion.h1>
                     <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
                         We are a premier medical billing company dedicated to empowering healthcare providers with efficient, transparent, and result-oriented revenue cycle management solutions.
@@ -38,7 +38,7 @@ export default function About() {
                                 <div className="relative bg-white p-8 rounded-2xl border border-slate-100 shadow-xl">
                                     <h3 className="text-2xl font-bold text-slate-800 mb-4">Our Journey</h3>
                                     <p className="text-slate-600 mb-4 leading-relaxed">
-                                        Founded with a vision to streamline the complex world of medical billing, Grace Finnovation (GFMB) has grown into a trusted partner for medical practices across the United States.
+                                        Founded with a vision to streamline the complex world of medical billing, Grace Finovation (GFMB) has grown into a trusted partner for medical practices across the United States.
                                     </p>
                                     <p className="text-slate-600 leading-relaxed">
                                         Our team of over 115 certified professionals works tirelessly to ensure that our clients—ranging from small clinics to large hospitals—receive every dollar they've earned. We combine cutting-edge technology with deep industry expertise to deliver a 99% clean claim rate.

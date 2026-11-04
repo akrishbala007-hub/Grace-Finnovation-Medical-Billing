@@ -17,7 +17,7 @@ export default function Footer() {
                                 G
                             </div>
                             <div className="leading-tight">
-                                <span className="text-xl font-bold block">Grace Finnovation</span>
+                                <span className="text-xl font-bold block">Grace Finovation</span>
                                 <span className="text-xs text-slate-400">Medical Billing</span>
                             </div>
                         </div>
@@ -93,7 +93,7 @@ export default function Footer() {
                                 </div>
                                 <div>
                                     <h4 className="text-white text-sm font-semibold mb-1">Phone</h4>
-                                    <p className="text-slate-400 text-sm">+15822648655</p>
+                                    <p className="text-slate-400 text-sm">+18329813714</p>
                                 </div>
                             </li>
                             <li className="flex items-start gap-4 group">
@@ -102,7 +102,7 @@ export default function Footer() {
                                 </div>
                                 <div>
                                     <h4 className="text-white text-sm font-semibold mb-1">Email</h4>
-                                    <p className="text-slate-400 text-sm break-all">williamjohnson@gracefinnovation.com</p>
+                                    <p className="text-slate-400 text-sm break-all">billing@gracefinovationmedicalbilling.com</p>
                                 </div>
                             </li>
                         </ul>
@@ -111,7 +111,7 @@ export default function Footer() {
 
                 <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-slate-500 text-sm">
-                        © {new Date().getFullYear()} Grace Finnovation. All rights reserved.
+                        © {new Date().getFullYear()} Grace Finovation. All rights reserved.
                     </p>
                     <div className="flex gap-6">
                         <Link href="/terms" className="text-slate-500 hover:text-white text-sm transition-colors">Terms of Service</Link>
