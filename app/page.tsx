@@ -27,14 +27,14 @@ import { SITE, mailto } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Grace Finovation Medical Billing | Offshore Medical Billing Company",
   description:
-    "HIPAA and SOC 2 compliant offshore medical billing company in India for US providers: DME, mastectomy and compression garments, behavioral health and RCM.",
+    "HIPAA compliant offshore medical billing company in India for US providers: DME, mastectomy and compression garment billing, behavioral health and RCM.",
   path: "/",
   absoluteTitle: true,
 });
 
 const compliance = [
   { icon: ShieldCheck, title: "HIPAA compliant", text: "PHI safeguards, role-based access and a business associate agreement with every client." },
-  { icon: LockKeyhole, title: "SOC 2 compliant", text: "Security, availability and confidentiality controls for the systems and people that handle client data." },
+  { icon: LockKeyhole, title: "Controlled access", text: "Individual logins, role-based access and no patient information sent by ordinary email." },
   { icon: MonitorCheck, title: "Your systems, your data", text: "We work inside your EHR, billing software and payer portals with individual user accounts." },
   { icon: UserRound, title: "A named contact", text: "One person who knows your account, reachable on our US phone line and by email." },
 ];
@@ -66,10 +66,9 @@ const onboarding = [
 
 const faqs = [
   { q: "What does Grace Finovation Medical Billing do?", a: "We are an offshore medical billing and revenue cycle management company in India. We handle insurance verification, coding, claim submission, payment posting, AR follow-up, denial management and credentialing for US healthcare providers, with a specialty in DME, mastectomy and compression garment billing and behavioral health billing." },
-  { q: "Is outsourcing medical billing to India safe?", a: "Yes, when the billing company follows HIPAA and controls access to patient data. We are HIPAA compliant and SOC 2 compliant, sign a business associate agreement with every client, and work inside your systems with individual user accounts." },
+  { q: "Is outsourcing medical billing to India safe?", a: "Yes, when the billing company follows HIPAA and controls access to patient data. We are HIPAA compliant, sign a business associate agreement with every client, and work inside your systems with individual user accounts." },
   { q: "Do you bill mastectomy bras, breast prostheses and compression garments?", a: "Yes. These are core specialties. We bill mastectomy bras, breast forms, camisoles, compression stockings, sleeves, wraps and custom lymphedema garments to Medicare, Medicaid and commercial payers." },
   { q: "Which EHR and billing software do you work with?", a: "We work in the EHR, practice management system and clearinghouse you already use. Tell us which ones during the consultation and we will confirm." },
-  { q: "How much does outsourced medical billing cost?", a: "We offer flat monthly plans based on your claim volume and the services you need. We agree the price with you before we start." },
   { q: "How long does it take to get started?", a: "Onboarding starts with a free review of your AR and payer setup while system access is arranged. We give you a timeline during the consultation." },
 ];
 

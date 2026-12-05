@@ -338,7 +338,7 @@ export const POSTS: Post[] = [
         "Who is our day-to-day contact, and how quickly do they respond?",
         "What reports do we get, and how often?",
         "How do you handle old AR from before you started?",
-        "How do you price, and what is not included?",
+        "What is included in the service, and what is not?",
       ] },
       { type: "h2", text: "Protecting patient information" },
       { type: "p", text: "A billing company is a business associate under HIPAA. Work should happen in your practice management system and payer portals through individual user accounts, and patient information should never be sent by ordinary email." },

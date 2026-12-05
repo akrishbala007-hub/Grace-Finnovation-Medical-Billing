@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.shortName}`,
   },
   description:
-    "HIPAA and SOC 2 compliant offshore medical billing company in India for US providers: DME, mastectomy and compression garments, behavioral health and RCM.",
+    "HIPAA compliant offshore medical billing company in India for US providers: DME, mastectomy and compression garment billing, behavioral health and RCM.",
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,

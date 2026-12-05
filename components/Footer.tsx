@@ -84,7 +84,7 @@ export default function Footer() {
             </li>
           </ul>
           <p className="mt-6 text-xs leading-relaxed text-white/55">
-            We are HIPAA and SOC 2 compliant. Please do not send patient health information through this website or
+            We are HIPAA compliant. Please do not send patient health information through this website or
             by email; we share PHI only through secure channels agreed with each client.
           </p>
         </div>

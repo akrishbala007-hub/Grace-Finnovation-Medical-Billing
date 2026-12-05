@@ -46,8 +46,8 @@ export default function HeroPortrait() {
       <div className="glass-light absolute -bottom-2 left-6 hidden items-center gap-3 rounded-2xl border border-white/70 px-4 py-3 shadow-[0_20px_40px_-20px_rgba(10,27,51,0.45)] sm:flex lg:bottom-24 lg:-left-10">
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-gold-soft text-gold-ink"><ShieldCheck size={18} aria-hidden="true" /></span>
         <span className="text-left leading-tight">
-          <span className="block text-sm font-semibold text-ink">HIPAA and SOC 2</span>
-          <span className="block text-xs text-muted">Compliant processes</span>
+          <span className="block text-sm font-semibold text-ink">HIPAA compliant</span>
+          <span className="block text-xs text-muted">PHI safeguards and BAAs</span>
         </span>
       </div>
     </figure>

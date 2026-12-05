@@ -1,8 +1,7 @@
-import { LockKeyhole, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 const BADGES = [
   { label: "HIPAA compliant", icon: ShieldCheck },
-  { label: "SOC 2 compliant", icon: LockKeyhole },
 ];
 
 /** Compact compliance badges for the utility bar, hero and footer. */

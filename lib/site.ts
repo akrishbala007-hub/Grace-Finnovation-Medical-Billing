@@ -31,7 +31,7 @@ export const SITE = {
   gaId: "G-MSZJKC5FDW",
   googleVerification: "google4822edbc6a9dd3a1",
   /** Compliance statements confirmed by the business. */
-  compliance: ["HIPAA compliant", "SOC 2 compliant"],
+  compliance: ["HIPAA compliant"],
 } as const;
 
 export const absoluteUrl = (path = "/") =>

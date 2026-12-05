@@ -86,7 +86,6 @@ export const SERVICES: Service[] = [
       { q: "Do you handle mastectomy and compression garment claims?", a: "Yes. These are specialty areas for us. See our pages on mastectomy garment billing and compression garment billing for the details we check on those claims." },
       { q: "Can you help with Medicare DMEPOS enrollment and accreditation?", a: "We can prepare and track enrollment applications and payer credentialing, and keep revalidation and recredentialing dates on a calendar. Accreditation surveys are done by your accrediting organization, but we can help you keep the billing documents they ask for in order." },
       { q: "Do you need access to our software?", a: "We work inside your billing software, clearinghouse and payer portals with user accounts you create for our team. That keeps patient information in your systems." },
-      { q: "How do you price DME billing?", a: "Pricing depends on claim volume, payer mix and the services you need. Contact us for a quote after a short review of your current billing." },
     ],
     related: ["mastectomy-billing", "compression-garment-billing", "insurance-verification", "ar-follow-up-denial-management"],
     articles: ["what-is-dme-medical-billing", "common-dme-billing-denials"],
@@ -243,14 +242,14 @@ export const SERVICES: Service[] = [
     serviceType: "Offshore medical billing outsourcing",
     metaTitle: "Medical Billing Outsourcing to India",
     metaDescription:
-      "Outsource medical billing to a HIPAA and SOC 2 compliant team in India. A dedicated billing team works inside your EHR for US practices and DME suppliers.",
+      "Outsource medical billing to a HIPAA compliant team in India. A dedicated billing team works inside your EHR for US practices and DME suppliers.",
     h1: "Medical billing outsourcing to a dedicated team in India",
     lead:
-      "A HIPAA and SOC 2 compliant billing team in Coimbatore, India, working inside your EHR and payer portals as an extension of your office.",
+      "A HIPAA compliant billing team in Coimbatore, India, working inside your EHR and payer portals as an extension of your office.",
     cardText: "A dedicated offshore billing team in India, working in your systems on US payer rules.",
     intro: [
       "Outsourcing medical billing to India gives a US practice or DME supplier a trained billing team without the cost of hiring, training and replacing staff locally. The work stays in your systems: our team logs in to your EHR, practice management software, clearinghouse and payer portals with individual user accounts.",
-      "Grace Finovation Medical Billing is HIPAA compliant and SOC 2 compliant. We are a focused offshore team for behavioral health practices, DME suppliers, mastectomy and compression garment providers, and medical practices.",
+      "Grace Finovation Medical Billing is HIPAA compliant. We are a focused offshore team for behavioral health practices, DME suppliers, mastectomy and compression garment providers, and medical practices.",
     ],
     includesTitle: "What an outsourced billing team handles",
     includes: [
@@ -270,9 +269,9 @@ export const SERVICES: Service[] = [
     ],
     approach: [
       { title: "A named team", text: "You work with the same billers and one point of contact who knows your account." },
-      { title: "Compliance built in", text: "HIPAA and SOC 2 compliant processes, individual logins in your systems, and no PHI by ordinary email." },
+      { title: "Compliance built in", text: "HIPAA compliant processes, individual logins in your systems, and no PHI by ordinary email." },
       { title: "US-hours communication", text: "A US phone line and scheduled calls at times that suit your practice." },
-      { title: "Simple pricing", text: "Flat monthly plans sized to your claim volume, agreed before we start." },
+      { title: "Scales with you", text: "Add services, providers or locations without hiring or retraining staff." },
     ],
     benefits: [
       "Billing capacity without local hiring",
@@ -286,19 +285,17 @@ export const SERVICES: Service[] = [
       table: {
         head: ["", "In-house team", "Grace Finovation (offshore)", "US billing company"],
         rows: [
-          ["Cost", "Salaries, benefits and software", "Flat monthly plan", "Often a percentage of collections"],
           ["Coverage when staff leave", "Gaps until a hire is trained", "Team coverage", "Team coverage"],
           ["Specialty focus", "Depends on the hire", "Behavioral health and DME", "Varies by vendor"],
           ["Data location", "Your systems", "Your systems, accessed remotely", "Your systems or the vendor's"],
-          ["Compliance", "Your own program", "HIPAA and SOC 2 compliant", "Varies by vendor"],
+          ["Compliance", "Your own program", "HIPAA compliant", "Varies by vendor"],
         ],
       },
     },
     faqs: [
-      { q: "Is it safe to outsource medical billing to India?", a: "It is when the billing company follows HIPAA, signs a business associate agreement and controls access to patient data. Grace Finovation Medical Billing is HIPAA and SOC 2 compliant, and our team works inside your systems with individual user accounts." },
+      { q: "Is it safe to outsource medical billing to India?", a: "It is when the billing company follows HIPAA, signs a business associate agreement and controls access to patient data. Grace Finovation Medical Billing is HIPAA compliant, and our team works inside your systems with individual user accounts." },
       { q: "Will we have to change our EHR or billing software?", a: "No. We work in the EHR, practice management system and clearinghouse you already use." },
       { q: "How do we communicate with the team?", a: "By email, phone on our US number and scheduled video calls. You have one named contact for your account." },
-      { q: "How is outsourced billing priced?", a: "We offer flat monthly plans based on your claim volume and the services you need. We agree the price before we start." },
       { q: "How long does onboarding take?", a: "Most clients start with a review of open AR and payer setup while system access is arranged. We give you a timeline during the consultation." },
     ],
     related: ["medical-billing", "revenue-cycle-management", "behavioral-health-billing", "dme-billing"],
@@ -413,7 +410,7 @@ export const SERVICES: Service[] = [
     faqs: [
       { q: "Which specialties do you bill for?", a: "Our main specialties are behavioral health and DME, including mastectomy and compression garments. We also bill for general medical practices. Tell us your specialty and we will tell you honestly whether we are a good fit." },
       { q: "Are you a US company?", a: "No. Grace Finovation Medical Billing is based in Coimbatore, India, and serves US healthcare providers remotely. We have a US phone number for client calls." },
-      { q: "How do you protect patient information?", a: "We are HIPAA compliant and SOC 2 compliant. We work inside your systems with individual user accounts, sign a business associate agreement with each client before we access patient information, and do not send patient information by ordinary email." },
+      { q: "How do you protect patient information?", a: "We are HIPAA compliant. We work inside your systems with individual user accounts, sign a business associate agreement with each client before we access patient information, and do not send patient information by ordinary email." },
       { q: "How long does it take to start?", a: "After we agree on scope and get system access, onboarding usually begins with a review of your open AR and payer setup. We will give you a timeline during the consultation." },
     ],
     related: ["revenue-cycle-management", "ar-follow-up-denial-management", "insurance-verification", "behavioral-health-billing"],

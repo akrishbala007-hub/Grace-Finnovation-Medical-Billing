@@ -12,7 +12,7 @@ The site was redesigned and rebuilt inside the existing Next.js project (same fr
 - Unique titles, descriptions and canonical URLs on all 25 indexable pages, plus Open Graph and X (Twitter) cards.
 - Schema.org JSON-LD: Organization, WebSite, ProfessionalService, Service, BreadcrumbList, BlogPosting and ItemList.
 - One official brand spelling (**Grace Finovation Medical Billing**) on every page. The earlier spelling (**Grace Finnovation**) appears only in structured data (`alternateName`), not in page text.
-- HIPAA and SOC 2 compliance shown in the top bar, hero, a compliance section, service pages, About and footer.
+- HIPAA compliance shown in the top bar, hero, a compliance section, service pages, About and footer. No SOC 2 claim is made, and no pricing is published.
 - Permanent redirects from `www.` and from the old `gracefinnovationmedicalbilling.com` domain to `https://gracefinovationmedicalbilling.com`.
 - A working, spam-protected contact form (sends email once a Resend key is added; until then it opens the visitor's email app).
 
@@ -129,15 +129,15 @@ After deploying, test a few URLs in Google's Rich Results Test and the Schema.or
 
 Structure and SEO patterns taken from the reference (no text or images copied):
 
-- Top utility bar with HIPAA and SOC 2 badges, US phone and email.
-- Light hero with a real photo, the compliance badges and two calls to action ("Book a consultation", "Get a quote").
+- Top utility bar with the HIPAA badge, US phone and email.
+- Light hero with a real photo, the HIPAA badge and two calls to action ("Book a consultation", "Get a quote").
 - A compliance section right under the hero.
 - A service grid, an eight-step revenue cycle process, and an in-house vs offshore vs US vendor comparison table.
 - An outsourcing landing page (`/services/medical-billing-outsourcing`) targeting "medical billing outsourcing" and "offshore medical billing company in India".
 - Homepage title targeting "offshore medical billing company".
-- A specialties menu, a longer FAQ (safety of offshore billing, pricing, EHRs, onboarding) and a contact block.
+- A specialties menu, a longer FAQ (safety of offshore billing, EHRs, onboarding) and a contact block.
 
-Not copied, because there is nothing true to show yet: review-site badges (Google, Clutch, G2), testimonials, client or EHR vendor logos, HBMA or AAPC membership, and staff statistics. Add these only when you have them.
+Not copied, because there is nothing true to show yet: SOC 2, review-site badges (Google, Clutch, G2), testimonials, client or EHR vendor logos, HBMA or AAPC membership, and staff statistics. Add these only when you have them.
 
 ## 8. Deployment (Vercel, existing domain)
 
@@ -178,15 +178,13 @@ The credentialing checklist email form on the old homepage was replaced by the f
 
 ## 11. Items that need your decision or access
 
-1. **SOC 2 wording.** The site says "SOC 2 compliant", as you stated. If you hold a SOC 2 Type I or Type II report from an auditor, tell me the type and I will name it. Prospects may ask to see the report.
-2. **WhatsApp.** Set `whatsapp` in `lib/site.ts` (digits only) to show the button on the Contact page.
-3. **Office address.** The Coimbatore address from the old site is used in the footer, Contact page and structured data. Confirm it is current.
-4. **Pricing wording.** The site says you offer flat monthly plans based on claim volume. Confirm this, or tell me how you price.
-5. **Contact form email:** Resend account and environment variables (section 8, step 3).
-6. **Domains:** attach the old domain and `www` in Vercel (section 8, step 2).
-7. **Search Console and GA4** setup steps in section 9 need your Google account.
-8. **Legal pages.** Have the rewritten Privacy, Terms and Cookie pages reviewed by a lawyer.
-9. **Proof:** real testimonials, review profiles (Google, Clutch), case studies and certifications such as AAPC credentials would strengthen the site the way they do on the reference site.
+1. **WhatsApp.** Set `whatsapp` in `lib/site.ts` (digits only) to show the button on the Contact page.
+2. **Office address.** The Coimbatore address from the old site is used in the footer, Contact page and structured data. Confirm it is current.
+3. **Contact form email:** Resend account and environment variables (section 8, step 3).
+4. **Domains:** attach the old domain and `www` in Vercel (section 8, step 2).
+5. **Search Console and GA4** setup steps in section 9 need your Google account.
+6. **Legal pages.** Have the rewritten Privacy, Terms and Cookie pages reviewed by a lawyer.
+7. **Proof:** real testimonials, review profiles (Google, Clutch), case studies and certifications such as AAPC credentials would strengthen the site the way they do on the reference site.
 
 ## 12. Editing content later
 

@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 const TOPICS = [
   { value: "consultation", label: "Book a free consultation" },
-  { value: "quote", label: "Get a pricing quote" },
+  { value: "quote", label: "Get a quote" },
   { value: "assessment", label: "Get a billing assessment" },
   { value: "general", label: "General question" },
 ];
