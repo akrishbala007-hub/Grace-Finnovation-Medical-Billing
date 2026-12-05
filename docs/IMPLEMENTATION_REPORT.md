@@ -29,7 +29,7 @@ The site was redesigned and rebuilt inside the existing Next.js project (same fr
 | Sitemap | 7 URLs on the `www.` host | Service content was on one page only |
 | Brand | Social image still read "Grace Finnovation"; `/apple-icon.png` referenced but missing | Inconsistent brand, 404 on icon |
 | Claims | "99% clean claims", "$4.2M+ recovered", "200+ providers", "115 certified professionals", "24/7 support", "Top-rated", "2,000+ professionals" | Not verifiable; risky for a healthcare B2B brand |
-| Leadership | The About page labeled the photo as "MD Lawrence, Founder & Managing Director"; the same person appears in the repo as Balakrishnan Gunasekaran | Identity conflict (see section 9) |
+| Leadership | The About page had a Managing Director section | Removed; leadership now shows the CEO only |
 | Contact form | `mailto:` only, no spam protection, no business-email field | Lost leads on devices without a mail app |
 | Performance | framer-motion on every page, looping animations, background image from a third-party host, Google Fonts fetched at build time | Heavier JS, layout shift risk, build fragility |
 | Dead code | `LinkedInFeed.tsx` unused | Removed |
@@ -179,15 +179,14 @@ The credentialing checklist email form on the old homepage was replaced by the f
 ## 11. Items that need your decision or access
 
 1. **SOC 2 wording.** The site says "SOC 2 compliant", as you stated. If you hold a SOC 2 Type I or Type II report from an auditor, tell me the type and I will name it. Prospects may ask to see the report.
-2. **MD Lawrence.** The earlier About page had a Managing Director section for "MD Lawrence" with a different photo. It is not on the new site. Tell me if it should come back.
-3. **WhatsApp.** Set `whatsapp` in `lib/site.ts` (digits only) to show the button on the Contact page.
-4. **Office address.** The Coimbatore address from the old site is used in the footer, Contact page and structured data. Confirm it is current.
-5. **Pricing wording.** The site says you offer flat monthly plans based on claim volume. Confirm this, or tell me how you price.
-6. **Contact form email:** Resend account and environment variables (section 8, step 3).
-7. **Domains:** attach the old domain and `www` in Vercel (section 8, step 2).
-8. **Search Console and GA4** setup steps in section 9 need your Google account.
-9. **Legal pages.** Have the rewritten Privacy, Terms and Cookie pages reviewed by a lawyer.
-10. **Proof:** real testimonials, review profiles (Google, Clutch), case studies and certifications such as AAPC credentials would strengthen the site the way they do on the reference site.
+2. **WhatsApp.** Set `whatsapp` in `lib/site.ts` (digits only) to show the button on the Contact page.
+3. **Office address.** The Coimbatore address from the old site is used in the footer, Contact page and structured data. Confirm it is current.
+4. **Pricing wording.** The site says you offer flat monthly plans based on claim volume. Confirm this, or tell me how you price.
+5. **Contact form email:** Resend account and environment variables (section 8, step 3).
+6. **Domains:** attach the old domain and `www` in Vercel (section 8, step 2).
+7. **Search Console and GA4** setup steps in section 9 need your Google account.
+8. **Legal pages.** Have the rewritten Privacy, Terms and Cookie pages reviewed by a lawyer.
+9. **Proof:** real testimonials, review profiles (Google, Clutch), case studies and certifications such as AAPC credentials would strengthen the site the way they do on the reference site.
 
 ## 12. Editing content later
 
