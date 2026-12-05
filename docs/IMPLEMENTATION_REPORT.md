@@ -203,3 +203,12 @@ The credentialing checklist email form on the old homepage was replaced by the f
 - Articles: `lib/blog.ts` and `lib/blog-more.ts` (add an entry to publish a new article; it is added to the sitemap automatically)
 - Navigation: `lib/nav.ts`
 - Colors and fonts: `app/globals.css`
+
+## Logo (wordmark)
+
+The site uses the new wordmark: "grace fin" + a gold check coin + "vation", with "medical billing" underneath, in Manrope ExtraBold converted to outlines.
+
+- Header and footer: `public/brand/grace-finovation-logo.svg` (light backgrounds) and `grace-finovation-logo-white.svg` (navy backgrounds), rendered by `components/Logo.tsx`.
+- Favicon, app icon and Apple touch icon: the gold check coin on a navy tile (`app/icon.svg`, `app/favicon.ico`, `app/apple-icon.tsx`).
+- Social share image: `app/opengraph-image.tsx` draws the wordmark from `lib/brand-paths.ts`.
+- To regenerate every file, run `scripts/brand/build_logo.py` (instructions at the top of the script).

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { WORDMARK } from "@/lib/brand-paths";
 
 export const alt = "Grace Finovation Medical Billing: medical billing and revenue cycle management for US providers";
 export const size = { width: 1200, height: 630 };
@@ -20,17 +21,19 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <svg width="88" height="88" viewBox="0 0 48 48">
-            <rect width="48" height="48" rx="12" fill="#163a66" />
-            <path d="M33.5 15.2A12 12 0 1 0 36 26h-10" fill="none" stroke="#d4a72c" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M26 26l3.2 3.2L36 22.4" fill="none" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 44, fontWeight: 700 }}>Grace Finovation</div>
-            <div style={{ fontSize: 26, color: "rgba(255,255,255,0.7)" }}>Medical Billing</div>
-          </div>
-        </div>
+        <svg width={WORDMARK.width * 0.52} height={WORDMARK.height * 0.52} viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`}>
+          <path d={WORDMARK.text} fill="#ffffff" />
+          <circle cx={WORDMARK.coin.cx} cy={WORDMARK.coin.cy} r={WORDMARK.coin.r} fill="#e8c55f" />
+          <path
+            d={WORDMARK.coin.tick}
+            fill="none"
+            stroke="#0f2a4d"
+            strokeWidth={WORDMARK.coin.stroke}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path d={WORDMARK.sub} fill="#e8c55f" />
+        </svg>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.1, maxWidth: 980 }}>
             Medical billing and revenue cycle management for US providers
