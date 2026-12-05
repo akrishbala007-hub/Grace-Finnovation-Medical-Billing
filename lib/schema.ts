@@ -23,7 +23,7 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE.name,
-    alternateName: [SITE.shortName, ...SITE.formerNames],
+    alternateName: SITE.shortName,
     url: SITE.url,
     logo: absoluteUrl("/apple-icon"),
     description: SITE.description,
@@ -51,7 +51,7 @@ export function websiteSchema() {
     "@id": WEBSITE_ID,
     url: SITE.url,
     name: SITE.name,
-    alternateName: [SITE.shortName, ...SITE.formerNames],
+    alternateName: SITE.shortName,
     publisher: { "@id": ORG_ID },
     inLanguage: "en-US",
   };

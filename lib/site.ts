@@ -6,10 +6,7 @@
 export const SITE = {
   name: "Grace Finovation Medical Billing",
   shortName: "Grace Finovation",
-  /** Earlier spelling of the brand. Used only in structured data (not shown on pages) so search engines connect the two names. */
-  formerNames: ["Grace Finnovation Medical Billing", "Grace Finnovation"],
   url: "https://gracefinovationmedicalbilling.com",
-  formerDomain: "gracefinnovationmedicalbilling.com",
   tagline: "Your trusted partner in medical billing and revenue cycle management",
   description:
     "Grace Finovation Medical Billing is an offshore medical billing and revenue cycle management company in Coimbatore, India, serving US behavioral health practices, DME suppliers and medical practices.",

@@ -7,11 +7,7 @@ const OFFICIAL = "https://gracefinovationmedicalbilling.com";
  * official domain with a permanent redirect, keeping the path.
  * These only take effect for domains attached to this deployment.
  */
-const alternateHosts = [
-  "www.gracefinovationmedicalbilling.com",
-  "gracefinnovationmedicalbilling.com",
-  "www.gracefinnovationmedicalbilling.com",
-];
+const alternateHosts = ["www.gracefinovationmedicalbilling.com"];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
