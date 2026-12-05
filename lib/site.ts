@@ -16,10 +16,10 @@ export const SITE = {
   /** Set to a full international number (digits only, e.g. "18329813714") to show a WhatsApp button. Left empty until confirmed. */
   whatsapp: "",
   address: {
-    street: "D.No.1288/2, Trichy Road, Race Course",
+    street: "94, Bharathipuram, Opposite Cottolengo Convent, Sowripalayam",
     city: "Coimbatore",
     region: "Tamil Nadu",
-    postalCode: "641018",
+    postalCode: "641028",
     country: "IN",
     countryName: "India",
   },
