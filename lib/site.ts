@@ -6,7 +6,7 @@
 export const SITE = {
   name: "Grace Finovation Medical Billing",
   shortName: "Grace Finovation",
-  /** Earlier spelling of the brand. Used only to help search engines connect the two names. */
+  /** Earlier spelling of the brand. Used only in structured data (not shown on pages) so search engines connect the two names. */
   formerNames: ["Grace Finnovation Medical Billing", "Grace Finnovation"],
   url: "https://gracefinovationmedicalbilling.com",
   formerDomain: "gracefinnovationmedicalbilling.com",
@@ -30,7 +30,8 @@ export const SITE = {
   linkedinCeo: "https://www.linkedin.com/in/balakrishnan-gunasekaran-222207363/",
   gaId: "G-MSZJKC5FDW",
   googleVerification: "google4822edbc6a9dd3a1",
-  registration: "Registered as an MSME enterprise in India under the name Grace Finovation Medical Billing.",
+  /** Compliance statements confirmed by the business. */
+  compliance: ["HIPAA compliant", "SOC 2 compliant"],
 } as const;
 
 export const absoluteUrl = (path = "/") =>

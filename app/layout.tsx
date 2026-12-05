@@ -26,11 +26,11 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Grace Finovation Medical Billing | Medical Billing & RCM",
+    default: "Grace Finovation Medical Billing | Offshore Medical Billing Company",
     template: `%s | ${SITE.shortName}`,
   },
   description:
-    "Grace Finovation Medical Billing: billing and RCM for US providers, specializing in DME, mastectomy and compression garments and behavioral health.",
+    "HIPAA and SOC 2 compliant offshore medical billing company in India for US providers: DME, mastectomy and compression garments, behavioral health and RCM.",
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,

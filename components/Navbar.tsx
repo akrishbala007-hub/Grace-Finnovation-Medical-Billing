@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import TrustBadges from "./TrustBadges";
 import Logo from "./Logo";
-import { CORE_LINKS, DME_LINKS, PRIMARY_NAV, type NavLink } from "@/lib/nav";
-import { SITE } from "@/lib/site";
+import { CORE_LINKS, PRIMARY_NAV, SPECIALTY_LINKS, type NavLink } from "@/lib/nav";
+import { SITE, mailto } from "@/lib/site";
 
 function Dropdown({ label, links, wide = false }: { label: string; links: NavLink[]; wide?: boolean }) {
   return (
@@ -51,6 +52,20 @@ export default function Navbar() {
   }, [open]);
 
   return (
+    <>
+    <div className="hidden bg-navy text-white md:block">
+      <div className="container-x flex h-10 items-center justify-between gap-6 text-xs">
+        <TrustBadges tone="light" />
+        <div className="flex items-center gap-6 text-white/85">
+          <a href={`tel:${SITE.phone}`} className="flex items-center gap-1.5 hover:text-white">
+            <Phone size={13} aria-hidden="true" /> US: {SITE.phoneDisplay}
+          </a>
+          <a href={mailto()} className="flex items-center gap-1.5 hover:text-white">
+            <Mail size={13} aria-hidden="true" /> {SITE.email}
+          </a>
+        </div>
+      </div>
+    </div>
     <header className="glass-light sticky top-0 z-50 border-b border-line/80">
       <a
         href="#main"
@@ -62,7 +77,7 @@ export default function Navbar() {
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-          <Dropdown label="DME & garments" links={DME_LINKS} />
+          <Dropdown label="Specialties" links={SPECIALTY_LINKS} />
           <Dropdown label="Services" links={CORE_LINKS} wide />
           {PRIMARY_NAV.map((l) => (
             <Link
@@ -76,12 +91,12 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <a href={`tel:${SITE.phone}`} className="hidden items-center gap-1.5 whitespace-nowrap text-sm font-medium text-body hover:text-ink 2xl:flex">
-            <Phone size={15} aria-hidden="true" /> {SITE.phoneDisplay}
-          </a>
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <Link href="/contact?topic=quote" className="whitespace-nowrap rounded-full border border-navy/25 px-4 py-2.5 text-sm font-semibold text-ink hover:border-navy hover:bg-mist">
+            Get a quote
+          </Link>
           <Link href="/contact?topic=consultation" className="btn-gold whitespace-nowrap !px-5 !py-2.5 text-sm">
-            Free consultation
+            Book a consultation
           </Link>
         </div>
 
@@ -107,9 +122,9 @@ export default function Navbar() {
               if ((e.target as HTMLElement).closest("a")) setOpen(false);
             }}
           >
-            <p className="mb-2 text-sm font-semibold text-gold-ink">DME and garment billing</p>
+            <p className="mb-2 text-sm font-semibold text-gold-ink">Specialties</p>
             <ul className="mb-6 border-y border-line">
-              {DME_LINKS.map((l) => (
+              {SPECIALTY_LINKS.map((l) => (
                 <li key={l.href} className="border-b border-line last:border-0">
                   <Link href={l.href} className="block py-3.5 text-lg font-medium text-ink">
                     {l.label}
@@ -128,7 +143,7 @@ export default function Navbar() {
               ))}
             </ul>
             <ul className="mb-8 border-y border-line">
-              {[{ label: "Home", href: "/" }, ...PRIMARY_NAV.filter((l) => !l.href.startsWith("/services"))].map((l) => (
+              {[{ label: "Home", href: "/" }, ...PRIMARY_NAV].map((l) => (
                 <li key={l.href} className="border-b border-line last:border-0">
                   <Link href={l.href} className="block py-3.5 text-lg font-medium text-ink">
                     {l.label}
@@ -138,7 +153,10 @@ export default function Navbar() {
             </ul>
             <div className="grid gap-3">
               <Link href="/contact?topic=consultation" className="btn-gold">
-                Request a free consultation
+                Book a free consultation
+              </Link>
+              <Link href="/contact?topic=quote" className="btn-navy">
+                Get a quote
               </Link>
               <a href={`tel:${SITE.phone}`} className="btn-navy">
                 <Phone size={16} aria-hidden="true" /> Call {SITE.phoneDisplay}
@@ -148,5 +166,6 @@ export default function Navbar() {
         </div>
       )}
     </header>
+    </>
   );
 }

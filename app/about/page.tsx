@@ -9,16 +9,14 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "About Grace Finovation Medical Billing",
   description:
-    "About Grace Finovation Medical Billing (formerly Grace Finnovation): an offshore billing and RCM company in Coimbatore, India, for US providers.",
+    "About Grace Finovation Medical Billing: a HIPAA and SOC 2 compliant offshore medical billing and RCM company in Coimbatore, India, for US providers.",
   path: "/about",
 });
 
 const facts: [string, React.ReactNode][] = [
   ["Official name", SITE.name],
-  ["Earlier spelling", "Grace Finnovation Medical Billing"],
   ["Website", <Link key="w" href="/" className="link-underline">gracefinovationmedicalbilling.com</Link>],
-  ["Earlier website", SITE.formerDomain],
-  ["Registration", "MSME enterprise, India, registered as Grace Finovation Medical Billing"],
+  ["Compliance", "HIPAA compliant, SOC 2 compliant"],
   ["Location", `${SITE.address.city}, ${SITE.address.region}, ${SITE.address.countryName}`],
   ["Clients", "US healthcare providers and DME suppliers, served remotely"],
   ["Contact", <a key="e" href={`mailto:${SITE.email}`} className="link-underline break-all">{SITE.email}</a>],
@@ -26,7 +24,7 @@ const facts: [string, React.ReactNode][] = [
 
 const principles = [
   { title: "Specialty first", text: "We concentrate on behavioral health, DME, mastectomy and compression garment billing, where specialty rules decide whether a claim is paid." },
-  { title: "Your systems, your data", text: "We work inside your billing software, clearinghouse and payer portals with individual user accounts, under a HIPAA business associate agreement." },
+  { title: "Your systems, your data", text: "We work inside your billing software, clearinghouse and payer portals with individual user accounts, under a HIPAA business associate agreement and SOC 2 compliant controls." },
   { title: "Sources over slogans", text: "Our advice on codes, modifiers and documentation points back to the payer policy it comes from." },
   { title: "Numbers you can check", text: "Reports start from your own baseline, so you can see what changed after we started." },
 ];
@@ -36,7 +34,7 @@ export default function About() {
     <>
       <PageHero
         title="About Grace Finovation Medical Billing"
-        lead="We are a medical billing and revenue cycle management company in Coimbatore, India, working for US behavioral health practices, DME suppliers and medical practices."
+        lead="We are a HIPAA and SOC 2 compliant medical billing and revenue cycle management company in Coimbatore, India, working for US behavioral health practices, DME suppliers and medical practices."
         crumbs={[{ name: "About", path: "/about" }]}
       />
 
@@ -59,16 +57,11 @@ export default function About() {
               Our team works from Coimbatore, Tamil Nadu. We serve clients in the United States remotely, working inside
               their systems, and we have a US phone line for client calls.
             </p>
-            <h2>Our name</h2>
+            <h2>Security and compliance</h2>
             <p>
-              The company was earlier written as <strong>Grace Finnovation Medical Billing</strong>, with two n&apos;s,
-              and used the domain {SITE.formerDomain}. Its official name is now <strong>Grace Finovation Medical
-              Billing</strong>, the name under which it is registered as an MSME in India, and its website is
-              gracefinovationmedicalbilling.com. Both spellings refer to this medical billing company.
-            </p>
-            <p>
-              Other businesses use similar names. This website covers only Grace Finovation Medical Billing and its
-              medical billing and revenue cycle services.
+              Grace Finovation Medical Billing is <strong>HIPAA compliant</strong> and <strong>SOC 2 compliant</strong>.
+              We sign a business associate agreement with every client before we access patient information, give
+              each team member individual access to client systems, and never send PHI by ordinary email.
             </p>
           </div>
 
@@ -90,10 +83,10 @@ export default function About() {
         <div className="container-x grid items-center gap-12 md:grid-cols-[300px_1fr]">
           <div className="relative mx-auto w-full max-w-[300px] overflow-hidden rounded-[var(--radius-panel)] border border-line bg-white">
             <Image
-              src="/images/balakrishnan-gunasekaran.jpg"
+              src="/images/bala-gunasekaran-ceo.jpg"
               alt="Balakrishnan Gunasekaran, CEO of Grace Finovation Medical Billing"
-              width={640}
-              height={800}
+              width={900}
+              height={900}
               sizes="300px"
               className="h-auto w-full"
             />

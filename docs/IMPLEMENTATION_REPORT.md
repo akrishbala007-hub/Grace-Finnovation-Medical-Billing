@@ -7,11 +7,12 @@ Branch: `redesign/brand-seo-2026` · Date: 5 December 2026
 The site was redesigned and rebuilt inside the existing Next.js project (same framework, same hosting model). It now has:
 
 - A navy, white and gold design with frosted-glass header and panels, and no scroll animations.
-- 9 dedicated service landing pages, with DME, mastectomy and compression garment billing given their own menu and homepage section.
+- 10 dedicated service landing pages (including medical billing outsourcing to India), with DME, mastectomy and compression garment billing given their own menu and homepage section.
 - A blog ("Insights") with 8 original articles that cite CMS and payer policies.
 - Unique titles, descriptions and canonical URLs on all 25 indexable pages, plus Open Graph and X (Twitter) cards.
 - Schema.org JSON-LD: Organization, WebSite, ProfessionalService, Service, BreadcrumbList, BlogPosting and ItemList.
-- One official brand spelling (**Grace Finovation Medical Billing**), with the earlier spelling (**Grace Finnovation**) recorded in structured data, on the About page, in the homepage FAQ and in the footer, so searches for either spelling point to this site.
+- One official brand spelling (**Grace Finovation Medical Billing**) on every page. The earlier spelling (**Grace Finnovation**) appears only in structured data (`alternateName`), not in page text.
+- HIPAA and SOC 2 compliance shown in the top bar, hero, a compliance section, service pages, About and footer.
 - Permanent redirects from `www.` and from the old `gracefinnovationmedicalbilling.com` domain to `https://gracefinovationmedicalbilling.com`.
 - A working, spam-protected contact form (sends email once a Resend key is added; until then it opens the visitor's email app).
 
@@ -119,10 +120,24 @@ After deploying, test a few URLs in Google's Rich Results Test and the Schema.or
 ## 7. Brand search strategy
 
 - **Official spelling everywhere:** Grace Finovation Medical Billing (name, titles, schema, footer, social image).
-- **Earlier spelling as a recognised alias:** "Grace Finnovation Medical Billing" and "Grace Finnovation" appear in Organization `alternateName`, the About page "Our name" section, a homepage FAQ and the footer. That is how Google learns that both spellings mean this company, without a spelling-mistake page.
+- **Earlier spelling, without explanation on the page:** "Grace Finnovation Medical Billing" and "Grace Finnovation" are listed only in the Organization and WebSite `alternateName` fields of the structured data. Visitors never see them, but Google can connect searches for either spelling to this company.
 - **Old domain:** requests to `gracefinnovationmedicalbilling.com` redirect permanently to the official domain, once that domain is attached to the Vercel project (see section 8).
-- **Grace Finnovation Private Limited:** not used anywhere on the site. It is a different registered name, and the brief says not to use another company's name or details. The About page says that other businesses use similar names and that this site covers only the medical billing company. Ranking for that exact phrase is not something the site can honestly target. If that company is in fact yours, tell me and I will add it properly.
-- **Off-site consistency (manual):** update the LinkedIn company page name to "Grace Finovation Medical Billing" (its URL still uses the old spelling), and use the same name, phone, email and website on every directory listing and profile.
+- **Grace Finnovation Private Limited:** not used anywhere, because it is a different registered name.
+- **Off-site consistency (manual):** update the LinkedIn company page name to "Grace Finovation Medical Billing" and use the same name, phone, email and website on every directory listing.
+
+## 7a. Reference site: infohubconsultancy.com
+
+Structure and SEO patterns taken from the reference (no text or images copied):
+
+- Top utility bar with HIPAA and SOC 2 badges, US phone and email.
+- Light hero with a real photo, the compliance badges and two calls to action ("Book a consultation", "Get a quote").
+- A compliance section right under the hero.
+- A service grid, an eight-step revenue cycle process, and an in-house vs offshore vs US vendor comparison table.
+- An outsourcing landing page (`/services/medical-billing-outsourcing`) targeting "medical billing outsourcing" and "offshore medical billing company in India".
+- Homepage title targeting "offshore medical billing company".
+- A specialties menu, a longer FAQ (safety of offshore billing, pricing, EHRs, onboarding) and a contact block.
+
+Not copied, because there is nothing true to show yet: review-site badges (Google, Clutch, G2), testimonials, client or EHR vendor logos, HBMA or AAPC membership, and staff statistics. Add these only when you have them.
 
 ## 8. Deployment (Vercel, existing domain)
 
@@ -163,16 +178,16 @@ The credentialing checklist email form on the old homepage was replaced by the f
 
 ## 11. Items that need your decision or access
 
-1. **Leadership.** The photo used for "MD Lawrence, Founder & Managing Director" is the same person shown as Balakrishnan Gunasekaran elsewhere in the repository. The new About page shows **Balakrishnan Gunasekaran, CEO** with that photo, and the MD Lawrence section is removed. Tell me the correct names, titles and photos (for example, if the Managing Director should be listed separately) and I will update it.
-2. **HIPAA business associate agreement.** Several pages say you sign a BAA with each client before accessing patient data. Confirm that this is your practice, or I will reword it.
-3. **WhatsApp.** No WhatsApp number was in the repository. Set `whatsapp` in `lib/site.ts` (digits only) to show the button on the Contact page.
+1. **SOC 2 wording.** The site says "SOC 2 compliant", as you stated. If you hold a SOC 2 Type I or Type II report from an auditor, tell me the type and I will name it. Prospects may ask to see the report.
+2. **MD Lawrence.** The earlier About page had a Managing Director section for "MD Lawrence" with a different photo. It is not on the new site. Tell me if it should come back.
+3. **WhatsApp.** Set `whatsapp` in `lib/site.ts` (digits only) to show the button on the Contact page.
 4. **Office address.** The Coimbatore address from the old site is used in the footer, Contact page and structured data. Confirm it is current.
-5. **Contact form email:** Resend account and environment variables (section 8, step 3).
-6. **Domains:** attach the old domain and `www` in Vercel (section 8, step 2).
-7. **Search Console and GA4** setup steps in section 9 need your Google account.
-8. **Legal pages.** Privacy, Terms and Cookie pages were rewritten in plain language to match what the site actually does. Have them reviewed by a lawyer.
-9. **LinkedIn and directories:** update the company page name and other listings to the official spelling.
-10. **Reviews and case studies.** Real client testimonials or case studies, with permission, would strengthen the site. None were added because none were provided.
+5. **Pricing wording.** The site says you offer flat monthly plans based on claim volume. Confirm this, or tell me how you price.
+6. **Contact form email:** Resend account and environment variables (section 8, step 3).
+7. **Domains:** attach the old domain and `www` in Vercel (section 8, step 2).
+8. **Search Console and GA4** setup steps in section 9 need your Google account.
+9. **Legal pages.** Have the rewritten Privacy, Terms and Cookie pages reviewed by a lawyer.
+10. **Proof:** real testimonials, review profiles (Google, Clutch), case studies and certifications such as AAPC credentials would strengthen the site the way they do on the reference site.
 
 ## 12. Editing content later
 

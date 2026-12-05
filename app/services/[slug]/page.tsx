@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { serviceSchema } from "@/lib/schema";
 import { SITE, mailto } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
+import TrustBadges from "@/components/TrustBadges";
 import { CtaBand, Faq, PageHero } from "@/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,6 +47,9 @@ export default async function ServicePage({ params }: Props) {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href={`/contact?topic=assessment&service=${service.slug}`} className="btn-gold">Get a billing assessment</Link>
           <Link href="/contact?topic=consultation" className="btn-outline-light">Talk to our team</Link>
+        </div>
+        <div className="mt-6">
+          <TrustBadges tone="light" />
         </div>
       </PageHero>
 

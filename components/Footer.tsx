@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
-import { CORE_LINKS, DME_LINKS } from "@/lib/nav";
+import { CORE_LINKS, SPECIALTY_LINKS } from "@/lib/nav";
+import TrustBadges from "./TrustBadges";
 import { SITE, mailto } from "@/lib/site";
 
 export default function Footer() {
@@ -15,9 +16,9 @@ export default function Footer() {
             {SITE.name} is an offshore medical billing and revenue cycle management company in Coimbatore,
             India. We work for US behavioral health practices, DME suppliers and medical practices.
           </p>
-          <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/55">
-            Formerly written as Grace Finnovation Medical Billing ({SITE.formerDomain}). {SITE.registration}
-          </p>
+          <div className="mt-5">
+            <TrustBadges tone="light" size="md" />
+          </div>
           <a
             href={SITE.linkedinCompany}
             target="_blank"
@@ -28,10 +29,10 @@ export default function Footer() {
           </a>
         </div>
 
-        <nav aria-label="DME and garment billing">
-          <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold text-gold-300">DME and garments</h2>
+        <nav aria-label="Specialties">
+          <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold text-gold-300">Specialties</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            {DME_LINKS.map((l) => (
+            {SPECIALTY_LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-white">
                   {l.label}
@@ -83,8 +84,8 @@ export default function Footer() {
             </li>
           </ul>
           <p className="mt-6 text-xs leading-relaxed text-white/55">
-            Please do not send patient health information through this website or by email. We share PHI only
-            through secure channels agreed with each client.
+            We are HIPAA and SOC 2 compliant. Please do not send patient health information through this website or
+            by email; we share PHI only through secure channels agreed with each client.
           </p>
         </div>
       </div>
