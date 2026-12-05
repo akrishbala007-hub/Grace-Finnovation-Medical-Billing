@@ -1,17 +1,30 @@
+import type { Metadata } from "next";
+import LegalPage from "@/components/LegalPage";
+import { pageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service",
+  description: "Terms for using the Grace Finovation Medical Billing website.",
+  path: "/terms",
+});
+
 export default function Terms() {
-    return (
-        <main className="pt-32 pb-20 container mx-auto px-4 max-w-4xl">
-            <h1 className="text-4xl font-bold mb-8 text-slate-800">Terms of Service</h1>
-            <div className="prose prose-lg text-slate-600">
-                <p>Last updated: {new Date().toLocaleDateString()}</p>
-                <p>Welcome to Grace Finovation. By accessing our website and services, you agree to comply with these terms.</p>
-                <h2>1. Services</h2>
-                <p>We provide revenue cycle management and medical billing services as described on our website.</p>
-                <h2>2. Use of Site</h2>
-                <p>You agree to use this site only for lawful purposes related to business inquiries.</p>
-                <h2>3. Intellectual Property</h2>
-                <p>All content on this site is the property of Grace Finovation.</p>
-            </div>
-        </main>
-    );
+  return (
+    <LegalPage title="Terms of service" path="/terms" updated="December 5, 2026">
+      <p>By using this website you agree to these terms. Billing services for clients are governed by a separate written agreement.</p>
+      <h2>Information on this site</h2>
+      <p>
+        Articles and service pages are general information about medical billing. They are not legal advice and are not
+        a statement of any payer&apos;s coverage for a specific patient. Payer policies change; always check the current
+        policy for the plan involved.
+      </p>
+      <h2>Acceptable use</h2>
+      <p>Use this site only for lawful purposes. Do not submit patient health information through the site.</p>
+      <h2>Intellectual property</h2>
+      <p>The text, design and graphics on this site belong to {SITE.name} unless stated otherwise. Links to third-party policies are provided for reference.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </LegalPage>
+  );
 }

@@ -1,50 +1,28 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from "next";
+import { SERVICES } from "@/lib/services";
+import { POSTS } from "@/lib/blog";
+import { absoluteUrl } from "@/lib/site";
+
+// Update when page content changes materially, so lastModified stays meaningful.
+const SITE_UPDATED = "2026-12-05";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.gracefinovationmedicalbilling.com'
-  
+  const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly", lastModified = SITE_UPDATED) => ({
+    url: absoluteUrl(path),
+    lastModified,
+    changeFrequency,
+    priority,
+  });
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/cookies`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ]
+    page("/", 1, "weekly"),
+    page("/services", 0.9, "monthly"),
+    ...SERVICES.map((s) => page(`/services/${s.slug}`, s.group === "dme" ? 0.9 : 0.8, "monthly")),
+    page("/about", 0.6, "monthly"),
+    page("/contact", 0.7, "yearly"),
+    page("/blog", 0.7, "weekly"),
+    ...POSTS.map((p) => page(`/blog/${p.slug}`, 0.6, "monthly", p.updated)),
+    page("/privacy", 0.2, "yearly"),
+    page("/terms", 0.2, "yearly"),
+    page("/cookies", 0.2, "yearly"),
+  ];
 }

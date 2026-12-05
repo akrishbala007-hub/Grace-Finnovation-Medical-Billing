@@ -1,81 +1,75 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 
-const inter = Inter({
+// Fonts are self-hosted from npm packages: no request to Google Fonts at build or run time.
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
+});
+
+const jakarta = localFont({
+  src: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+  variable: "--font-jakarta",
+  weight: "200 800",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Medical Billing Services in USA | Grace Finovation | Offshore RCM Experts",
-  description: "Top-rated medical billing services in USA. Outsource your Revenue Cycle Management (RCM) to Grace Finovation for cost-effective, HIPAA-compliant offshore solutions. Maximize revenue and reduce denials.",
-  verification: {
-    google: "google4822edbc6a9dd3a1",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "Grace Finovation Medical Billing | Medical Billing & RCM",
+    template: `%s | ${SITE.shortName}`,
   },
-  keywords: [
-    "Medical Billing Services in USA",
-    "Offshore RCM Experts",
-    "Revenue Cycle Management Outsourcing",
-    "Medical Coding Services",
-    "HIPAA Compliant Billing Solutions",
-    "Denial Management USA",
-    "AR Follow-up Services",
-    "Behavioral Health Billing",
-    "Grace Finovation",
-    "Healthcare Outsourcing"
-  ],
+  description:
+    "Grace Finovation Medical Billing: billing and RCM for US providers, specializing in DME, mastectomy and compression garments and behavioral health.",
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: { canonical: SITE.url },
+  verification: { google: SITE.googleVerification },
   openGraph: {
-    title: "Medical Billing Services in USA | Grace Finovation | Offshore RCM Experts",
-    description: "Expert offshore RCM solutions for US healthcare providers. Reduce costs and optimize your revenue cycle with Grace Finovation.",
-    url: "https://www.gracefinovationmedicalbilling.com",
-    siteName: "Grace Finovation",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Grace Finovation Medical Billing Services",
-      },
-    ],
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
+    url: SITE.url,
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-icon.png",
+  twitter: { card: "summary_large_image" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  formatDetection: { telephone: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#0f2a4d",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <Script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=G-MSZJKC5FDW`}
-        />
-        <Script id="google-analytics">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-MSZJKC5FDW');
-          `}
-        </Script>
-      </head>
-      <body className={`${inter.variable} antialiased`}>
+    <html lang="en-US" className={`${inter.variable} ${jakarta.variable}`}>
+      <body className="antialiased">
         <Navbar />
-        {children}
+        <main id="main">{children}</main>
         <Footer />
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.gaId}');`}
+        </Script>
       </body>
     </html>
   );

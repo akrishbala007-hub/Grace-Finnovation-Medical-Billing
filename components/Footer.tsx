@@ -1,125 +1,104 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Facebook, Linkedin, Twitter, ArrowUpRight } from "lucide-react";
+import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import Logo from "./Logo";
+import { CORE_LINKS, DME_LINKS } from "@/lib/nav";
+import { SITE, mailto } from "@/lib/site";
 
 export default function Footer() {
-    return (
-        <footer className="relative bg-[#0f172a] text-white pt-20 pb-10 overflow-hidden">
-            {/* Background Blobs */}
-            <div className="absolute top-0 left-0 w-96 h-96 bg-[#06b6d4] opacity-10 blur-[120px] rounded-full pointer-events-none"></div>
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#8b5cf6] opacity-10 blur-[120px] rounded-full pointer-events-none"></div>
+  const year = new Date().getFullYear();
+  return (
+    <footer className="bg-ink text-white/75">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div>
+          <Logo tone="light" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed">
+            {SITE.name} is an offshore medical billing and revenue cycle management company in Coimbatore,
+            India. We work for US behavioral health practices, DME suppliers and medical practices.
+          </p>
+          <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/55">
+            Formerly written as Grace Finnovation Medical Billing ({SITE.formerDomain}). {SITE.registration}
+          </p>
+          <a
+            href={SITE.linkedinCompany}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-gold-300"
+          >
+            <Linkedin size={17} aria-hidden="true" /> Follow us on LinkedIn
+          </a>
+        </div>
 
-            <div className="container mx-auto px-4 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-                    {/* Brand Column */}
-                    <div>
-                        <div className="flex items-center gap-2 mb-6">
-                            <div className="w-10 h-10 bg-gradient-to-br from-[#06b6d4] to-[#3b82f6] rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-cyan-500/20">
-                                G
-                            </div>
-                            <div className="leading-tight">
-                                <span className="text-xl font-bold block">Grace Finovation</span>
-                                <span className="text-xs text-slate-400">Medical Billing</span>
-                            </div>
-                        </div>
-                        <p className="text-slate-400 text-sm leading-relaxed mb-8">
-                            Empowering healthcare providers with next-gen RCM solutions. We combine AI-driven efficiency with human expertise to maximize your revenue.
-                        </p>
-                        <div className="flex gap-4">
-                            {/* Only LinkedIn Profile */}
-                            <a href="https://www.linkedin.com/company/grace-finnovation-medical-billing/?viewAsMember=true" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#06b6d4] hover:border-[#06b6d4] transition-all duration-300 group">
-                                <Linkedin size={18} className="text-slate-400 group-hover:text-white transition-colors" />
-                            </a>
-                        </div>
-                    </div>
+        <nav aria-label="DME and garment billing">
+          <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold text-gold-300">DME and garments</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {DME_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-8 font-[family-name:var(--font-display)] text-sm font-semibold text-gold-300">Company</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li><Link href="/about" className="hover:text-white">About us</Link></li>
+            <li><Link href="/blog" className="hover:text-white">Insights</Link></li>
+            <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
+          </ul>
+        </nav>
 
-                    {/* Quick Links */}
-                    <div>
-                        <h3 className="text-lg font-bold mb-6 text-white">Quick Links</h3>
-                        <ul className="space-y-4">
-                            {[
-                                { name: "Home", link: "/" },
-                                { name: "About Us", link: "/about" },
-                                { name: "Our Services", link: "/services" },
-                                { name: "Contact Support", link: "/contact" },
-                                { name: "Terms of Service", link: "/terms" }
-                            ].map((item, i) => (
-                                <li key={i}>
-                                    <Link href={item.link} className="text-slate-400 hover:text-[#06b6d4] transition-colors text-sm flex items-center gap-2 group">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                                        {item.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+        <nav aria-label="Services">
+          <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold text-gold-300">Services</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {CORE_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/services" className="hover:text-white">All services</Link>
+            </li>
+          </ul>
+        </nav>
 
-                    {/* Services */}
-                    <div>
-                        <h3 className="text-lg font-bold mb-6 text-white">Our Expertise</h3>
-                        <ul className="space-y-4">
-                            {[
-                                { name: "Revenue Cycle Mgmt", link: "/services#rcm" },
-                                { name: "Medical Coding", link: "/services#coding" },
-                                { name: "Insurance Verification", link: "/services#insurance" },
-                                { name: "Denial Management", link: "/services#denials" },
-                                { name: "AR Recovery", link: "/services#ar" }
-                            ].map((item, i) => (
-                                <li key={i}>
-                                    <Link href={item.link} className="text-slate-400 hover:text-[#06b6d4] transition-colors text-sm flex items-center justify-between group">
-                                        {item.name}
-                                        <ArrowUpRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+        <div>
+          <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold text-gold-300">Contact</h2>
+          <ul className="mt-4 space-y-4 text-sm">
+            <li className="flex gap-3">
+              <Phone size={17} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
+              <a href={`tel:${SITE.phone}`} className="hover:text-white">{SITE.phoneDisplay} (US)</a>
+            </li>
+            <li className="flex gap-3">
+              <Mail size={17} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
+              <a href={mailto()} className="break-all hover:text-white">{SITE.email}</a>
+            </li>
+            <li className="flex gap-3">
+              <MapPin size={17} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
+              <address className="not-italic">
+                {SITE.address.street},<br />
+                {SITE.address.city} {SITE.address.postalCode}, {SITE.address.region}, {SITE.address.countryName}
+              </address>
+            </li>
+          </ul>
+          <p className="mt-6 text-xs leading-relaxed text-white/55">
+            Please do not send patient health information through this website or by email. We share PHI only
+            through secure channels agreed with each client.
+          </p>
+        </div>
+      </div>
 
-                    {/* Contact */}
-                    <div>
-                        <h3 className="text-lg font-bold mb-6 text-white">Contact Us</h3>
-                        <ul className="space-y-6">
-                            <li className="flex items-start gap-4 group">
-                                <div className="w-10 h-10 rounded-full bg-[#06b6d4]/10 flex items-center justify-center shrink-0 group-hover:bg-[#06b6d4] transition-colors duration-300">
-                                    <MapPin size={18} className="text-[#06b6d4] group-hover:text-white transition-colors" />
-                                </div>
-                                <div>
-                                    <h4 className="text-white text-sm font-semibold mb-1">Headquarters</h4>
-                                    <p className="text-slate-400 text-sm">D.No.1288/2, Trichy Road,<br />Race Course, Coimbatore-641018</p>
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-4 group">
-                                <div className="w-10 h-10 rounded-full bg-[#06b6d4]/10 flex items-center justify-center shrink-0 group-hover:bg-[#06b6d4] transition-colors duration-300">
-                                    <Phone size={18} className="text-[#06b6d4] group-hover:text-white transition-colors" />
-                                </div>
-                                <div>
-                                    <h4 className="text-white text-sm font-semibold mb-1">Phone</h4>
-                                    <p className="text-slate-400 text-sm">+18329813714</p>
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-4 group">
-                                <div className="w-10 h-10 rounded-full bg-[#06b6d4]/10 flex items-center justify-center shrink-0 group-hover:bg-[#06b6d4] transition-colors duration-300">
-                                    <Mail size={18} className="text-[#06b6d4] group-hover:text-white transition-colors" />
-                                </div>
-                                <div>
-                                    <h4 className="text-white text-sm font-semibold mb-1">Email</h4>
-                                    <p className="text-slate-400 text-sm break-all">billing@gracefinovationmedicalbilling.com</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-slate-500 text-sm">
-                        © {new Date().getFullYear()} Grace Finovation. All rights reserved.
-                    </p>
-                    <div className="flex gap-6">
-                        <Link href="/terms" className="text-slate-500 hover:text-white text-sm transition-colors">Terms of Service</Link>
-                        <Link href="/privacy" className="text-slate-500 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-                        <Link href="/cookies" className="text-slate-500 hover:text-white text-sm transition-colors">Cookies</Link>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col gap-3 py-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
+          <p>© {year} {SITE.name}. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li><Link href="/privacy" className="hover:text-white">Privacy policy</Link></li>
+            <li><Link href="/terms" className="hover:text-white">Terms of service</Link></li>
+            <li><Link href="/cookies" className="hover:text-white">Cookie policy</Link></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
 }

@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Grace Finovation Medical Billing website
 
-## Getting Started
+Source for [gracefinovationmedicalbilling.com](https://gracefinovationmedicalbilling.com), the website of Grace Finovation Medical Billing (formerly written Grace Finnovation Medical Billing).
 
-First, run the development server:
+Built with Next.js (App Router), React and Tailwind CSS, and deployed on Vercel.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Business name, domain, phone, email, address | `lib/site.ts` |
+| Service pages (`/services/...`) | `lib/services.ts` |
+| Articles (`/blog/...`) | `lib/blog.ts` |
+| Header and footer links | `lib/nav.ts` |
+| Colors, fonts, shared styles | `app/globals.css` |
+| Metadata helper and structured data | `lib/seo.ts`, `lib/schema.ts` |
+| Sitemap and robots | `app/sitemap.ts`, `app/robots.ts` |
+| Domain and legacy redirects, security headers | `next.config.ts` |
+| Contact form endpoint | `app/api/contact/route.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+The contact form can send email through [Resend](https://resend.com). Set these in Vercel, never in the repository (see `.env.example`):
 
-To learn more about Next.js, take a look at the following resources:
+- `RESEND_API_KEY`
+- `CONTACT_FROM_EMAIL`
+- `CONTACT_TO_EMAIL` (optional)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without them, the form opens the visitor's email app with the message filled in.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Merging to `main` deploys to Vercel. Domain setup, Search Console and GA4 steps are in [`docs/IMPLEMENTATION_REPORT.md`](docs/IMPLEMENTATION_REPORT.md).

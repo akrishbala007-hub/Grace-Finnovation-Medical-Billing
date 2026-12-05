@@ -1,120 +1,152 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X, Phone, Mail } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import Logo from "./Logo";
+import { CORE_LINKS, DME_LINKS, PRIMARY_NAV, type NavLink } from "@/lib/nav";
+import { SITE } from "@/lib/site";
+
+function Dropdown({ label, links, wide = false }: { label: string; links: NavLink[]; wide?: boolean }) {
+  return (
+    <div className="group relative">
+      <button
+        type="button"
+        className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[0.94rem] font-medium text-ink hover:bg-mist"
+        aria-haspopup="true"
+      >
+        {label}
+        <ChevronDown size={15} aria-hidden="true" className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+      </button>
+      <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+        <ul
+          className={`glass-light grid gap-1 rounded-[var(--radius-panel)] border border-line p-2 shadow-[0_24px_48px_-24px_rgba(10,27,51,0.35)] ${
+            wide ? "w-[560px] grid-cols-2" : "w-[340px]"
+          }`}
+        >
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="block rounded-xl px-4 py-3 hover:bg-mist focus-visible:bg-mist">
+                <span className="block font-semibold text-ink">{l.label}</span>
+                {l.note && <span className="mt-0.5 block text-sm text-muted">{l.note}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
-    const toggleMenu = () => setIsOpen(!isOpen);
+  return (
+    <header className="glass-light sticky top-0 z-50 border-b border-line/80">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+        <Logo />
 
-    const links = [
-        { name: "Home", href: "/" },
-        { name: "Services", href: "/services" },
-        { name: "About Us", href: "/about" },
-        { name: "Contact", href: "/contact" },
-    ];
+        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+          <Dropdown label="DME & garments" links={DME_LINKS} />
+          <Dropdown label="Services" links={CORE_LINKS} wide />
+          {PRIMARY_NAV.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
+              className="whitespace-nowrap rounded-full px-3 py-2 text-[0.94rem] font-medium text-ink hover:bg-mist aria-[current=page]:text-harbor"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
-    return (
-        <header
-            className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? "bg-white/70 backdrop-blur-lg border-b border-white/20 shadow-sm py-2" : "bg-transparent py-4"
-                }`}
+        <div className="hidden items-center gap-4 lg:flex">
+          <a href={`tel:${SITE.phone}`} className="hidden items-center gap-1.5 whitespace-nowrap text-sm font-medium text-body hover:text-ink 2xl:flex">
+            <Phone size={15} aria-hidden="true" /> {SITE.phoneDisplay}
+          </a>
+          <Link href="/contact?topic=consultation" className="btn-gold whitespace-nowrap !px-5 !py-2.5 text-sm">
+            Free consultation
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="-mr-2 rounded-full p-2 text-ink lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
         >
-            {/* Top Bar (Hidden on scroll for cleaner look, or kept small) */}
-            <div className={`container mx-auto px-4 transition-all duration-300 ${scrolled ? "h-0 opacity-0 overflow-hidden" : "h-auto opacity-100 mb-2"}`}>
-                <div className="flex justify-end items-center gap-6 text-xs sm:text-sm font-medium text-slate-300">
-                    <a href="tel:+18329813714" className="flex items-center gap-1 hover:text-cyan-400 transition">
-                        <Phone size={14} /> <span>+18329813714</span>
-                    </a>
-                    <a href="mailto:billing@gracefinovationmedicalbilling.com" className="hidden sm:flex items-center gap-1 hover:text-cyan-400 transition">
-                        <Mail size={14} /> <span>billing@gracefinovationmedicalbilling.com</span>
-                    </a>
-                </div>
+          {open ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-white lg:hidden">
+          {/* Any link tap inside the menu closes it. */}
+          <nav
+            aria-label="Mobile"
+            className="container-x py-6"
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest("a")) setOpen(false);
+            }}
+          >
+            <p className="mb-2 text-sm font-semibold text-gold-ink">DME and garment billing</p>
+            <ul className="mb-6 border-y border-line">
+              {DME_LINKS.map((l) => (
+                <li key={l.href} className="border-b border-line last:border-0">
+                  <Link href={l.href} className="block py-3.5 text-lg font-medium text-ink">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mb-2 text-sm font-semibold text-gold-ink">Services</p>
+            <ul className="mb-6 border-y border-line">
+              {CORE_LINKS.map((l) => (
+                <li key={l.href} className="border-b border-line last:border-0">
+                  <Link href={l.href} className="block py-3.5 text-lg font-medium text-ink">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="mb-8 border-y border-line">
+              {[{ label: "Home", href: "/" }, ...PRIMARY_NAV.filter((l) => !l.href.startsWith("/services"))].map((l) => (
+                <li key={l.href} className="border-b border-line last:border-0">
+                  <Link href={l.href} className="block py-3.5 text-lg font-medium text-ink">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="grid gap-3">
+              <Link href="/contact?topic=consultation" className="btn-gold">
+                Request a free consultation
+              </Link>
+              <a href={`tel:${SITE.phone}`} className="btn-navy">
+                <Phone size={16} aria-hidden="true" /> Call {SITE.phoneDisplay}
+              </a>
             </div>
-
-            {/* Main Nav */}
-            <div className="container mx-auto px-4">
-                <div className="flex justify-between items-center">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2 group">
-                        <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-                            G
-                        </div>
-                        <div className="leading-tight">
-                            <h1 className={`text-xl font-bold transition-colors ${scrolled ? "text-slate-800" : "text-white"}`}>Grace Finovation</h1>
-                            <p className={`text-[10px] uppercase tracking-wider ${scrolled ? "text-slate-500" : "text-white/70"}`}>Medical Billing</p>
-                        </div>
-                    </Link>
-
-                    {/* Desktop Links */}
-                    <nav className="hidden md:flex items-center gap-8">
-                        {links.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                className={`font-medium transition-colors ${scrolled ? "text-slate-600 hover:text-cyan-600" : "text-white/90 hover:text-cyan-300"
-                                    }`}
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
-                        <Link
-                            href="/contact"
-                            className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:-translate-y-0.5"
-                        >
-                            Free Audit
-                        </Link>
-                    </nav>
-
-                    {/* Mobile Menu Button */}
-                    <button onClick={toggleMenu} className={`md:hidden p-2 ${scrolled ? "text-slate-800" : "text-white"}`}>
-                        {isOpen ? <X size={28} /> : <Menu size={28} />}
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden overflow-hidden bg-white/90 backdrop-blur-xl border-t border-white/20"
-                    >
-                        <nav className="flex flex-col p-4 space-y-4">
-                            {links.map((link) => (
-                                <Link
-                                    key={link.name}
-                                    href={link.href}
-                                    onClick={() => setIsOpen(false)}
-                                    className="text-slate-700 font-medium py-3 border-b border-slate-100 px-4"
-                                >
-                                    {link.name}
-                                </Link>
-                            ))}
-                            <Link
-                                href="/contact"
-                                onClick={() => setIsOpen(false)}
-                                className="bg-gradient-to-r from-cyan-500 to-blue-600 text-center text-white py-3 rounded-xl font-bold shadow-lg shadow-cyan-500/20"
-                            >
-                                Get Free Audit
-                            </Link>
-                        </nav>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </header>
-    );
+          </nav>
+        </div>
+      )}
+    </header>
+  );
 }

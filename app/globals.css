@@ -1,69 +1,279 @@
 @import "tailwindcss";
 
+/*
+  Grace Finovation design tokens
+  Navy carries trust and structure, white keeps pages calm and readable,
+  and gold is reserved for actions and the few things that need attention.
+*/
 @theme {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0a1b33;
+  --color-navy: #0f2a4d;
+  --color-navy-700: #163a66;
+  --color-navy-500: #2a5490;
+  --color-harbor: #1f4f8f;
+  --color-mist: #f2f5f9;
+  --color-mist-200: #e7edf4;
+  --color-line: #dce3ec;
+  --color-body: #3c4a5e;
+  --color-muted: #5e6b7e;
+  --color-gold: #d4a72c;
+  --color-gold-300: #e8c55f;
+  --color-gold-ink: #7d5f0c;
+  --color-gold-soft: #fbf3dc;
+
+  --radius-card: 14px;
+  --radius-panel: 22px;
 }
 
+@layer base {
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --primary: #06b6d4;
-  /* Cyan 500 */
-  --primary-dark: #0891b2;
-  /* Cyan 600 */
-  --secondary: #3b82f6;
-  /* Blue 500 */
-  --accent: #8b5cf6;
-  /* Violet 500 */
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f172a;
-    --foreground: #f8fafc;
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+  background: #ffffff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
 }
 
-/* Glassmorphism Utilities */
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
-.glass-dark {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+p {
+  text-wrap: pretty;
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Gradient Text */
-.text-gradient {
-  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
 }
 
-.text-gradient-dark {
-  background: linear-gradient(135deg, #22d3ee 0%, #818cf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Apple-style frosted glass, used for the header and panels that sit over navy. */
+  .glass-light {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+  }
+  .glass-dark {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 30px 60px -30px rgba(3, 10, 24, 0.7);
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-weight: 650;
+    padding: 0.85rem 1.5rem;
+    line-height: 1.1;
+    transition: background-color 150ms ease;
+  }
+  .btn-gold:hover {
+    background: var(--color-gold-300);
+  }
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.85rem 1.5rem;
+    line-height: 1.1;
+    transition: background-color 150ms ease;
+  }
+  .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .btn-navy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-navy);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.85rem 1.5rem;
+    line-height: 1.1;
+    transition: background-color 150ms ease;
+  }
+  .btn-navy:hover {
+    background: var(--color-navy-700);
+  }
+
+  .link-underline {
+    color: var(--color-harbor);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-harbor) 35%, transparent);
+    text-underline-offset: 3px;
+  }
+  .link-underline:hover {
+    text-decoration-color: var(--color-harbor);
+  }
+
+  /* Long-form text: service pages and articles. */
+  .prose-gf {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-body);
+  }
+  .prose-gf > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-gf h2 {
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-top: 2.2em;
+  }
+  .prose-gf h3 {
+    font-weight: 650;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    margin-top: 1.8em;
+  }
+  .prose-gf ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-gf ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+  .prose-gf li + li {
+    margin-top: 0.45em;
+  }
+  .prose-gf li::marker {
+    color: var(--color-gold-ink);
+  }
+  .prose-gf a {
+    color: var(--color-harbor);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-gf strong {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+  .prose-gf table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-gf th,
+  .prose-gf td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .prose-gf th {
+    color: var(--color-ink);
+    font-weight: 650;
+    background: var(--color-mist);
+  }
+  .prose-gf code {
+    font-size: 0.92em;
+    background: var(--color-mist);
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    padding: 0.05em 0.35em;
+  }
+
+  /* FAQ disclosure built on native <details>, so it works without JavaScript. */
+  .faq details {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.15rem 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-ink);
+    font-size: 1.05rem;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--color-gold-ink);
+    transition: transform 150ms ease;
+  }
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq details > div {
+    padding: 0 0 1.25rem;
+    max-width: 70ch;
+    line-height: 1.7;
+  }
 }
