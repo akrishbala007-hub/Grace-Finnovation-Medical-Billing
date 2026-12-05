@@ -1,3 +1,5 @@
+import { MORE_POSTS } from "./blog-more";
+
 /**
  * Insights articles. Body text supports two inline marks:
  * [link text](/path-or-url) and **bold**.
@@ -29,11 +31,11 @@ export type Post = {
 
 const D = "2026-12-05";
 
-export const POSTS: Post[] = [
+const BASE_POSTS: Post[] = [
   {
     slug: "what-is-dme-medical-billing",
     title: "What is DME medical billing?",
-    metaTitle: "What Is DME Medical Billing? A Plain-English Guide",
+    metaTitle: "What Is DME Medical Billing? A Guide",
     description:
       "DME medical billing explained: how durable medical equipment claims differ from office claims, required documents, HCPCS codes and modifiers.",
     excerpt: "How durable medical equipment claims work, what payers expect before they pay, and where DME billing differs from office billing.",
@@ -81,7 +83,7 @@ export const POSTS: Post[] = [
   {
     slug: "common-dme-billing-denials",
     title: "Common DME billing denials and how to prevent them",
-    metaTitle: "Common DME Billing Denials and How to Prevent Them",
+    metaTitle: "Common DME Billing Denials and Fixes",
     description:
       "The DME denials suppliers see most, from missing orders and modifiers to frequency limits and authorizations, and how to prevent each one.",
     excerpt: "The denials DME suppliers see most often, and the check that prevents each one before the claim goes out.",
@@ -346,6 +348,8 @@ export const POSTS: Post[] = [
     ],
   },
 ];
+
+export const POSTS: Post[] = [...BASE_POSTS, ...MORE_POSTS];
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 

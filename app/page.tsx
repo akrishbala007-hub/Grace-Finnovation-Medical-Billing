@@ -14,11 +14,11 @@ import {
   Stethoscope,
   UserRound,
 } from "lucide-react";
-import HeroPortrait from "@/components/HeroPortrait";
+import ClaimLedger from "@/components/ClaimLedger";
 import JsonLd from "@/components/JsonLd";
 import TrustBadges from "@/components/TrustBadges";
 import { Faq, HeroBackdrop, SectionHeading } from "@/components/ui";
-import { CORE_SERVICES, DME_SERVICES, getService } from "@/lib/services";
+import { BH_SERVICES, CORE_SERVICES, DME_SERVICES, getService } from "@/lib/services";
 import { POSTS } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 import { professionalServiceSchema } from "@/lib/schema";
@@ -33,7 +33,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const compliance = [
-  { icon: ShieldCheck, title: "HIPAA compliant", text: "PHI safeguards, role-based access and a business associate agreement with every client." },
+  { icon: ShieldCheck, title: "HIPAA compliant", text: "Administrative, physical and technical safeguards, and a business associate agreement with every client." },
   { icon: LockKeyhole, title: "Controlled access", text: "Individual logins, role-based access and no patient information sent by ordinary email." },
   { icon: MonitorCheck, title: "Your systems, your data", text: "We work inside your EHR, billing software and payer portals with individual user accounts." },
   { icon: UserRound, title: "A named contact", text: "One person who knows your account, reachable on our US phone line and by email." },
@@ -104,7 +104,12 @@ export default function Home() {
               Call us in the US on <a href={`tel:${SITE.phone}`} className="link-underline">{SITE.phoneDisplay}</a>
             </p>
           </div>
-          <HeroPortrait />
+          <div className="relative overflow-hidden rounded-[32px] bg-navy p-4 shadow-[0_40px_80px_-40px_rgba(10,27,51,0.6)] md:p-6">
+            <HeroBackdrop />
+            <div className="relative">
+              <ClaimLedger />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -121,6 +126,18 @@ export default function Home() {
                 <h3 className="mt-4 text-lg font-semibold">{c.title}</h3>
                 <p className="mx-auto mt-2 max-w-[28ch] text-[0.97rem] leading-relaxed">{c.text}</p>
               </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Payers */}
+      <section className="bg-mist py-10" aria-labelledby="payers">
+        <div className="container-x flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10">
+          <h2 id="payers" className="shrink-0 text-lg font-semibold">Payers we bill every day</h2>
+          <ul className="flex flex-wrap gap-2.5">
+            {["Medicare Part B", "Medicare DME MACs", "Medicare Advantage", "Medicaid and Medicaid managed care", "Commercial health plans", "Behavioral health carve-outs"].map((p) => (
+              <li key={p} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink">{p}</li>
             ))}
           </ul>
         </div>
@@ -178,8 +195,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Behavioral health */}
+      <section className="py-20 md:py-24" aria-labelledby="bh">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+          <div>
+            <SectionHeading id="bh" title="Behavioral health billing" lead="Therapy, psychiatry, telehealth and substance use disorder programs, billed by a team that knows carve-outs, time-based codes and authorization limits." />
+            <Link href="/services/behavioral-health-billing" className="link-underline mt-6 inline-block font-semibold">Behavioral health billing services</Link>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {BH_SERVICES.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className="group flex h-full flex-col rounded-[var(--radius-panel)] border border-line bg-white p-6 hover:border-navy-500">
+                  <span className="flex items-start justify-between gap-3">
+                    <h3 className="text-lg font-semibold group-hover:text-harbor">{s.name}</h3>
+                    <ArrowUpRight size={18} className="shrink-0 text-gold-ink" aria-hidden="true" />
+                  </span>
+                  <p className="mt-2 text-[0.97rem] leading-relaxed">{s.cardText}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Services */}
-      <section className="py-20 md:py-24" aria-labelledby="services">
+      <section className="bg-mist py-20 md:py-24" aria-labelledby="services">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading id="services" title="Medical billing services for US providers" lead="Use one service or hand us the whole revenue cycle." />
@@ -188,7 +228,7 @@ export default function Home() {
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {CORE_SERVICES.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line p-7 hover:border-navy-500">
+                <Link href={`/services/${s.slug}`} className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 hover:border-navy-500">
                   <h3 className="text-lg font-semibold group-hover:text-harbor">{s.name}</h3>
                   <p className="mt-2 flex-1 leading-relaxed">{s.cardText}</p>
                   <span className="mt-5 text-sm font-semibold text-harbor">Learn more<span className="sr-only"> about {s.name}</span></span>
@@ -200,12 +240,12 @@ export default function Home() {
       </section>
 
       {/* RCM process */}
-      <section className="bg-mist py-20 md:py-24" aria-labelledby="process">
+      <section className="py-20 md:py-24" aria-labelledby="process">
         <div className="container-x">
           <SectionHeading id="process" title="Our revenue cycle process" lead="Eight steps, run every working day, from the first check on a patient's coverage to the final payment." />
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {rcmSteps.map((s, i) => (
-              <li key={s.title} className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+              <li key={s.title} className="rounded-[var(--radius-card)] border border-line bg-mist p-6">
                 <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-gold font-[family-name:var(--font-display)] font-bold text-ink">{i + 1}</span>
                 <h3 className="mt-4 text-[1.05rem] font-semibold">{s.title}</h3>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed">{s.text}</p>
@@ -217,10 +257,10 @@ export default function Home() {
 
       {/* Comparison */}
       {comparison && (
-        <section className="py-20 md:py-24" aria-labelledby="compare">
+        <section className="bg-mist py-20 md:py-24" aria-labelledby="compare">
           <div className="container-x">
             <SectionHeading id="compare" title="In-house, offshore or a US billing company?" lead="Each option can work. This is how they usually compare for a small or mid-sized practice." />
-            <div className="mt-10 overflow-x-auto rounded-[var(--radius-panel)] border border-line">
+            <div className="mt-10 overflow-x-auto rounded-[var(--radius-panel)] border border-line bg-white">
               <table className="w-full min-w-[720px] text-left text-[0.97rem]">
                 <thead>
                   <tr className="bg-mist">
@@ -250,9 +290,12 @@ export default function Home() {
       )}
 
       {/* Onboarding */}
-      <section className="bg-mist py-20 md:py-24" aria-labelledby="onboarding">
+      <section className="py-20 md:py-24" aria-labelledby="onboarding">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <SectionHeading id="onboarding" title="How we get started" lead="A short, staged start, so nothing in your billing stops while we take over." />
+          <div>
+            <SectionHeading id="onboarding" title="How we get started" lead="A short, staged start, so nothing in your billing stops while we take over." />
+            <Link href="/how-we-work" className="link-underline mt-6 inline-block font-semibold">See how we work</Link>
+          </div>
           <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {onboarding.map((s, i) => (
               <li key={s.title} className="flex gap-5">
@@ -268,12 +311,12 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-24" aria-labelledby="faq">
+      <section className="bg-mist py-20 md:py-24" aria-labelledby="faq">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <SectionHeading id="faq" title="Frequently asked questions" />
             <p className="mt-4 leading-relaxed">
-              Have a question we did not answer? <Link href="/contact" className="link-underline">Contact our team</Link>.
+              More answers on our <Link href="/faq" className="link-underline">FAQ page</Link>, or <Link href="/contact" className="link-underline">contact our team</Link>.
             </p>
           </div>
           <Faq items={faqs} />
@@ -281,7 +324,7 @@ export default function Home() {
       </section>
 
       {/* Insights */}
-      <section className="bg-mist py-20 md:py-24" aria-labelledby="insights">
+      <section className="py-20 md:py-24" aria-labelledby="insights">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading id="insights" title="Insights" lead="Guides on DME, garment and behavioral health billing." />
@@ -290,7 +333,7 @@ export default function Home() {
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {latest.map((p) => (
               <li key={p.slug}>
-                <Link href={`/blog/${p.slug}`} className="group block h-full rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-500">
+                <Link href={`/blog/${p.slug}`} className="group block h-full rounded-[var(--radius-card)] border border-line bg-mist p-6 hover:border-navy-500">
                   <p className="text-sm font-semibold text-gold-ink">{p.category}</p>
                   <h3 className="mt-2 text-lg font-semibold leading-snug group-hover:text-harbor">{p.title}</h3>
                   <p className="mt-2 text-[0.97rem] leading-relaxed">{p.excerpt}</p>

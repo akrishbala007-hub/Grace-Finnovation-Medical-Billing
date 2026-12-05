@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import TrustBadges from "./TrustBadges";
 import Logo from "./Logo";
-import { CORE_LINKS, PRIMARY_NAV, SPECIALTY_LINKS, type NavLink } from "@/lib/nav";
+import { COMPANY_LINKS, CORE_LINKS, PRIMARY_NAV, SPECIALTY_LINKS, type NavLink } from "@/lib/nav";
 import { SITE, mailto } from "@/lib/site";
 
 function Dropdown({ label, links, wide = false }: { label: string; links: NavLink[]; wide?: boolean }) {
@@ -77,8 +77,9 @@ export default function Navbar() {
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-          <Dropdown label="Specialties" links={SPECIALTY_LINKS} />
+          <Dropdown label="Specialties" links={SPECIALTY_LINKS} wide />
           <Dropdown label="Services" links={CORE_LINKS} wide />
+          <Dropdown label="Company" links={COMPANY_LINKS} />
           {PRIMARY_NAV.map((l) => (
             <Link
               key={l.href}
@@ -142,8 +143,9 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
+            <p className="mb-2 text-sm font-semibold text-gold-ink">Company</p>
             <ul className="mb-8 border-y border-line">
-              {[{ label: "Home", href: "/" }, ...PRIMARY_NAV].map((l) => (
+              {[{ label: "Home", href: "/" }, ...COMPANY_LINKS, ...PRIMARY_NAV].map((l) => (
                 <li key={l.href} className="border-b border-line last:border-0">
                   <Link href={l.href} className="block py-3.5 text-lg font-medium text-ink">
                     {l.label}

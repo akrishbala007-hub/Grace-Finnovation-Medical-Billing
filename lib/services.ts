@@ -1,3 +1,5 @@
+import { MORE_SERVICES } from "./services-more";
+
 /**
  * Service landing page content. Each entry renders at /services/[slug]
  * with its own title, description, headings, FAQs and structured data.
@@ -8,7 +10,7 @@
  */
 
 export type Item = { title: string; text: string };
-export type ServiceGroup = "dme" | "core";
+export type ServiceGroup = "dme" | "bh" | "core";
 
 export type Service = {
   slug: string;
@@ -33,7 +35,7 @@ export type Service = {
   articles: string[];
 };
 
-export const SERVICES: Service[] = [
+const BASE_SERVICES: Service[] = [
   // ---------------------------------------------------------------- DME
   {
     slug: "dme-billing",
@@ -303,7 +305,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "behavioral-health-billing",
-    group: "core",
+    group: "bh",
     name: "Behavioral health billing",
     serviceType: "Behavioral health and mental health billing",
     metaTitle: "Behavioral Health & Mental Health Billing",
@@ -664,6 +666,9 @@ export const SERVICES: Service[] = [
   },
 ];
 
+export const SERVICES: Service[] = [...BASE_SERVICES, ...MORE_SERVICES];
+
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const DME_SERVICES = SERVICES.filter((s) => s.group === "dme");
+export const BH_SERVICES = SERVICES.filter((s) => s.group === "bh");
 export const CORE_SERVICES = SERVICES.filter((s) => s.group === "core");

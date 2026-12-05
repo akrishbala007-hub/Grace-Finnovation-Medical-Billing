@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
-import { CORE_LINKS, SPECIALTY_LINKS } from "@/lib/nav";
+import { COMPANY_LINKS, CORE_LINKS, SPECIALTY_LINKS } from "@/lib/nav";
 import TrustBadges from "./TrustBadges";
 import { SITE, mailto } from "@/lib/site";
 
@@ -42,7 +42,9 @@ export default function Footer() {
           </ul>
           <h2 className="mt-8 font-[family-name:var(--font-display)] text-sm font-semibold text-gold-300">Company</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><Link href="/about" className="hover:text-white">About us</Link></li>
+            {COMPANY_LINKS.map((l) => (
+              <li key={l.href}><Link href={l.href} className="hover:text-white">{l.label}</Link></li>
+            ))}
             <li><Link href="/blog" className="hover:text-white">Insights</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
           </ul>

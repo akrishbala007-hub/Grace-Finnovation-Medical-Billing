@@ -7,7 +7,7 @@ Branch: `redesign/brand-seo-2026` · Date: 5 December 2026
 The site was redesigned and rebuilt inside the existing Next.js project (same framework, same hosting model). It now has:
 
 - A navy, white and gold design with frosted-glass header and panels, and no scroll animations.
-- 10 dedicated service landing pages (including medical billing outsourcing to India), with DME, mastectomy and compression garment billing given their own menu and homepage section.
+- 17 service and specialty pages, 4 company pages (Why choose us, How we work, HIPAA compliance, FAQ) and 14 articles; 43 URLs in the sitemap, with DME, mastectomy and compression garment billing given their own menu and homepage section.
 - A blog ("Insights") with 8 original articles that cite CMS and payer policies.
 - Unique titles, descriptions and canonical URLs on all 25 indexable pages, plus Open Graph and X (Twitter) cards.
 - Schema.org JSON-LD: Organization, WebSite, ProfessionalService, Service, BreadcrumbList, BlogPosting and ItemList.
@@ -186,10 +186,20 @@ The credentialing checklist email form on the old homepage was replaced by the f
 6. **Legal pages.** Have the rewritten Privacy, Terms and Cookie pages reviewed by a lawyer.
 7. **Proof:** real testimonials, review profiles (Google, Clutch), case studies and certifications such as AAPC credentials would strengthen the site the way they do on the reference site.
 
+## 11a. Content added in the third round
+
+- **Homepage:** CEO photo replaced by a claim-worklist illustration; added "Payers we bill" strip and a behavioral health specialties section.
+- **About:** rewritten with who we are, why we exist, what we do, mission, vision, values, a new CEO biography, team roles and security summary.
+- **New specialty pages:** mental health billing, substance use disorder billing, telehealth billing.
+- **New service pages:** prior authorization, medical coding, payment posting, claim submission.
+- **New company pages:** `/why-choose-us`, `/how-we-work`, `/hipaa-compliance`, `/faq`, linked from a new Company menu.
+- **New articles:** behavioral health telehealth billing, DME prior authorization, insurance credentialing for therapists, Medicare enrollment for counselors and MFTs, SUD IOP/PHP billing basics, and denial codes (CARC/RARC).
+- Pricing and SOC 2 are not mentioned anywhere.
+
 ## 12. Editing content later
 
 - Contact details, brand name and domain: `lib/site.ts`
-- Service pages: `lib/services.ts` (each entry is one page)
-- Articles: `lib/blog.ts` (add an entry to publish a new article; it is added to the sitemap automatically)
+- Service pages: `lib/services.ts` and `lib/services-more.ts` (each entry is one page)
+- Articles: `lib/blog.ts` and `lib/blog-more.ts` (add an entry to publish a new article; it is added to the sitemap automatically)
 - Navigation: `lib/nav.ts`
 - Colors and fonts: `app/globals.css`
